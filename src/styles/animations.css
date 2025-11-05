@@ -1,0 +1,162 @@
+/* 动画效果定义 */
+
+/* CSS 变量定义 - 动画时长 */
+:root {
+    --tile-animation-duration: 200ms;
+    --tile-merge-duration: 200ms;
+    --tile-appear-duration: 100ms;
+}
+
+/* 新方块出现动画 - 淡入 + 缩放 */
+@keyframes tile-appear {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 方块合并动画 - 弹跳效果 */
+@keyframes tile-merge {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 分数增加动画 */
+@keyframes score-increase {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        color: #f67c5f;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 游戏消息淡入动画 */
+@keyframes message-fade-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 应用动画类 */
+.tile-new {
+    animation: tile-appear var(--tile-appear-duration) ease-in-out;
+}
+
+.tile-merged {
+    animation: tile-merge var(--tile-merge-duration) ease-in-out;
+}
+
+/* 方块移动使用 CSS transition（在 main.css 中已定义） */
+.tile {
+    transition: transform var(--tile-animation-duration) ease-in-out;
+}
+
+/* 分数变化动画 */
+.score-value.score-increased {
+    animation: score-increase 0.3s ease-out;
+}
+
+/* 游戏消息显示动画 */
+.game-message {
+    animation: message-fade-in 0.3s ease-out;
+}
+
+/* 按钮悬停动画（在 main.css 中已定义，这里添加额外效果） */
+.btn {
+    transition: all 0.2s ease;
+}
+
+/* 游戏结束消息的额外效果 */
+.game-message.show {
+    display: flex !important;
+}
+
+/* 为不同的方块数值添加特殊发光效果 */
+.tile-2048 {
+    animation: tile-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes tile-glow {
+    0%, 100% {
+        box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.6);
+    }
+}
+
+/* 方块移动时的流畅过渡 */
+.tile.moving {
+    transition: transform var(--tile-animation-duration) ease-in-out;
+}
+
+/* 方块合并时的特殊效果 */
+.tile.merging {
+    z-index: 20;
+    animation: tile-merge var(--tile-merge-duration) ease-in-out;
+}
+
+/* 禁用所有动画的类 */
+.no-animations .tile-new,
+.no-animations .tile-merged,
+.no-animations .tile,
+.no-animations .tile.moving,
+.no-animations .tile.merging {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* 确保动画硬件加速 */
+.tile,
+.game-message {
+    will-change: transform, opacity;
+}
+
+/* 禁用动画（低性能设备或用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+    .tile-new,
+    .tile-merged,
+    .score-value.score-increased,
+    .game-message,
+    .tile-2048 {
+        animation: none;
+    }
+
+    .tile {
+        transition: none;
+    }
+}
+
+/* 移动端优化 - 简化动画以提升性能 */
+@media screen and (max-width: 600px) {
+    .tile {
+        transition: transform 0.1s ease-out;
+    }
+
+    .tile-new {
+        animation-duration: 0.15s;
+    }
+
+    .tile-merged {
+        animation-duration: 0.15s;
+    }
+}

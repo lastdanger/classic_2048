@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="2048 游戏 - 滑动合并方块，挑战 2048！">
+    <title>2048 游戏</title>
+
+    <!-- 样式文件 -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/tiles.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/settings.css">
+    <link rel="stylesheet" href="styles/stats-achievements.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 游戏头部 -->
+        <header class="game-header">
+            <h1 class="game-title">2048</h1>
+
+            <!-- 分数显示区域 -->
+            <div class="scores">
+                <div class="score-container">
+                    <div class="score-label">当前分数</div>
+                    <div class="score-value" id="current-score">0</div>
+                </div>
+                <div class="score-container">
+                    <div class="score-label">最佳分数</div>
+                    <div class="score-value" id="best-score">0</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 游戏说明 -->
+        <div class="game-intro">
+            <p>使用方向键 <strong>↑ ↓ ← →</strong> 移动方块，相同数字合并相加，挑战 <strong>2048</strong>！</p>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="game-controls">
+            <button class="btn btn-primary" id="new-game-btn">重新开始</button>
+            <button class="btn btn-secondary" id="undo-btn" disabled>↶ 撤销 (<span id="undo-count">5</span>)</button>
+            <button class="btn btn-secondary" id="pause-btn">⏸️ 暂停</button>
+            <button class="btn btn-secondary" id="settings-btn">⚙️ 设置</button>
+            <button class="btn btn-secondary" id="stats-btn">📊 统计</button>
+            <button class="btn btn-secondary" id="achievements-btn">🏅 成就</button>
+            <button class="btn btn-secondary" id="leaderboard-btn">🏆 排行榜</button>
+        </div>
+
+        <!-- 游戏面板容器 -->
+        <div class="game-container">
+            <!-- 网格背景 -->
+            <div class="grid-container" id="grid-container">
+                <!-- 4x4 网格背景 -->
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+            </div>
+
+            <!-- 方块容器（动态生成） -->
+            <div class="tile-container" id="tile-container">
+            </div>
+        </div>
+
+        <!-- 暂停遮罩 -->
+        <div class="game-message pause-overlay" id="pause-overlay" style="display: none;">
+            <div class="message-content">
+                <h2>⏸️ 游戏已暂停</h2>
+                <p>按 <strong>空格</strong> 或 <strong>P</strong> 键继续</p>
+                <button class="btn btn-large" id="resume-btn">继续游戏</button>
+            </div>
+        </div>
+
+        <!-- 游戏结束提示 -->
+        <div class="game-message" id="game-over-message" style="display: none;">
+            <div class="message-content">
+                <h2>游戏结束！</h2>
+                <p>你的分数：<span id="final-score">0</span></p>
+                <button class="btn btn-large" id="retry-btn">再来一局</button>
+            </div>
+        </div>
+
+        <!-- 胜利提示 -->
+        <div class="game-message win-message" id="win-message" style="display: none;">
+            <div class="message-content">
+                <h2>🎉 你赢了！🎉</h2>
+                <p>你达到了 2048！</p>
+                <div class="message-buttons">
+                    <button class="btn btn-large" id="continue-btn">继续游戏</button>
+                    <button class="btn btn-large btn-secondary" id="restart-after-win-btn">重新开始</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置面板 -->
+        <div class="modal" id="settings-modal" style="display: none;">
+            <div class="modal-content settings-modal-content">
+                <div class="modal-header">
+                    <h2>⚙️ 游戏设置</h2>
+                    <button class="close-btn" id="close-settings-btn">×</button>
+                </div>
+                <div class="modal-body settings-body">
+                    <!-- 音效设置 -->
+                    <div class="settings-section">
+                        <h3>🔊 音效设置</h3>
+                        <div class="settings-item">
+                            <label for="sound-enabled">启用音效</label>
+                            <input type="checkbox" id="sound-enabled" checked>
+                        </div>
+                        <div class="settings-item">
+                            <label for="sound-volume">音效音量</label>
+                            <input type="range" id="sound-volume" min="0" max="100" value="50">
+                            <span id="sound-volume-value">50%</span>
+                        </div>
+                        <div class="settings-item">
+                            <label for="sound-scheme">音效方案</label>
+                            <select id="sound-scheme">
+                                <option value="default">默认</option>
+                                <option value="retro">复古</option>
+                                <option value="minimal">极简</option>
+                                <option value="electronic">电子</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 背景音乐设置 -->
+                    <div class="settings-section">
+                        <h3>🎵 背景音乐</h3>
+                        <div class="settings-item">
+                            <label for="music-enabled">启用背景音乐</label>
+                            <input type="checkbox" id="music-enabled" checked>
+                        </div>
+                        <div class="settings-item">
+                            <label for="music-volume">音乐音量</label>
+                            <input type="range" id="music-volume" min="0" max="100" value="30">
+                            <span id="music-volume-value">30%</span>
+                        </div>
+                        <div class="settings-item">
+                            <label for="music-theme">选择音乐</label>
+                            <select id="music-theme">
+                                <option value="none">无音乐</option>
+                            </select>
+                        </div>
+
+                        <!-- 音乐管理按钮 -->
+                        <div class="settings-item">
+                            <label></label>
+                            <button class="btn btn-secondary" id="manage-music-btn" style="width: 100%;">🎵 管理我的音乐</button>
+                        </div>
+                    </div>
+
+                    <!-- 主题设置 -->
+                    <div class="settings-section">
+                        <h3>🎨 视觉主题</h3>
+                        <div class="settings-item">
+                            <label for="game-theme">游戏背景</label>
+                            <select id="game-theme">
+                                <option value="default">经典米色</option>
+                                <option value="dark">暗黑模式</option>
+                                <option value="ocean">海洋蓝</option>
+                                <option value="forest">森林绿</option>
+                                <option value="sunset">日落橙</option>
+                                <option value="purple">紫罗兰</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 动画设置 -->
+                    <div class="settings-section">
+                        <h3>🎬 动画效果</h3>
+                        <div class="settings-item">
+                            <label for="animation-speed">动画速度</label>
+                            <select id="animation-speed">
+                                <option value="fast">快速 (100ms)</option>
+                                <option value="normal" selected>正常 (200ms)</option>
+                                <option value="slow">缓慢 (400ms)</option>
+                                <option value="none">关闭动画</option>
+                            </select>
+                        </div>
+                        <div class="settings-item">
+                            <label for="animation-enabled">启用动画效果</label>
+                            <input type="checkbox" id="animation-enabled" checked>
+                        </div>
+                    </div>
+
+                    <!-- 游戏难度设置 -->
+                    <div class="settings-section">
+                        <h3>🎯 游戏难度</h3>
+                        <div class="settings-item">
+                            <label for="game-difficulty">难度级别</label>
+                            <select id="game-difficulty">
+                                <option value="easy">简单 (较多4方块)</option>
+                                <option value="normal" selected>正常 (偶尔4方块)</option>
+                                <option value="hard">困难 (全部2方块)</option>
+                            </select>
+                        </div>
+                        <div class="settings-item">
+                            <label for="grid-size">网格尺寸</label>
+                            <select id="grid-size">
+                                <option value="3">3x3 (小)</option>
+                                <option value="4" selected>4x4 (标准)</option>
+                                <option value="5">5x5 (大)</option>
+                                <option value="6">6x6 (超大)</option>
+                            </select>
+                        </div>
+                        <div class="settings-note">
+                            <small>⚠️ 修改网格尺寸需要重新开始游戏</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="save-settings-btn">保存设置</button>
+                    <button class="btn btn-secondary" id="reset-settings-btn">恢复默认</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计面板 -->
+        <div class="modal" id="stats-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📊 游戏统计</h2>
+                    <button class="close-btn" id="close-stats-btn">×</button>
+                </div>
+                <div class="modal-body stats-body">
+                    <div class="stats-section">
+                        <h3>总体统计</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">游戏场次</div>
+                                <div class="stat-value" id="stat-total-games">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">总游戏时长</div>
+                                <div class="stat-value" id="stat-play-time">0分钟</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">总移动次数</div>
+                                <div class="stat-value" id="stat-total-moves">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">最高分数</div>
+                                <div class="stat-value" id="stat-best-score">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">胜利次数</div>
+                                <div class="stat-value" id="stat-wins">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">最佳连胜</div>
+                                <div class="stat-value" id="stat-best-streak">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h3>平均数据</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">平均分数</div>
+                                <div class="stat-value" id="stat-avg-score">0</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">平均时长</div>
+                                <div class="stat-value" id="stat-avg-time">0秒</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">平均移动</div>
+                                <div class="stat-value" id="stat-avg-moves">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h3>合并统计 (前5名)</h3>
+                        <div class="merge-stats" id="merge-stats-list">
+                            <p class="empty-message">暂无数据</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="clear-stats-btn">清空统计</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成就面板 -->
+        <div class="modal" id="achievements-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏅 成就系统</h2>
+                    <button class="close-btn" id="close-achievements-btn">×</button>
+                </div>
+                <div class="modal-body achievements-body">
+                    <div class="achievements-progress">
+                        <div class="progress-info">
+                            已解锁: <span id="achievement-count">0</span> / <span id="achievement-total">0</span>
+                            (<span id="achievement-percent">0</span>%)
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="achievement-progress"></div>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="achievements-list">
+                        <!-- 动态生成成就列表 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 排行榜弹窗 -->
+        <div class="modal" id="leaderboard-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏆 排行榜</h2>
+                    <button class="close-btn" id="close-leaderboard-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <table class="leaderboard-table" id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>分数</th>
+                                <th>最大方块</th>
+                                <th>日期</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                    <div class="leaderboard-empty" id="leaderboard-empty" style="display: none;">
+                        <p>还没有记录，赶快开始游戏吧！</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="clear-leaderboard-btn">清空排行榜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 音乐管理模态框 -->
+        <div class="modal" id="music-manager-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎵 音乐管理</h2>
+                    <button class="close-btn" id="close-music-manager-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <!-- 上传新音乐 -->
+                    <div class="music-upload-section">
+                        <h3>上传新音乐 (<span id="music-count">0</span>/10)</h3>
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <input type="file" id="music-manager-file-input" accept="audio/*" style="flex: 1;">
+                            <button class="btn btn-primary btn-sm" id="music-manager-upload-btn">上传</button>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <label style="flex: 0 0 80px;">自定义名称:</label>
+                            <input type="text" id="music-custom-name" placeholder="留空使用原文件名" style="flex: 1; padding: 5px;">
+                        </div>
+                        <div style="margin-top: 5px; font-size: 12px; color: #777;">
+                            支持格式: MP3, WAV, OGG, M4A (最大50MB)
+                        </div>
+                    </div>
+
+                    <!-- 音乐列表 -->
+                    <div class="music-list-section" style="margin-top: 20px;">
+                        <h3>我的音乐</h3>
+                        <div id="music-list" style="max-height: 300px; overflow-y: auto;">
+                            <!-- 动态生成音乐列表 -->
+                        </div>
+                        <div id="music-list-empty" style="text-align: center; padding: 20px; color: #999;">
+                            还没有上传音乐
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="game-footer">
+            <p>使用键盘方向键或在移动设备上滑动来玩游戏</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/utils.js"></script>
+    <script src="js/Tile.js"></script>
+    <script src="js/Board.js"></script>
+    <script src="js/StorageManager.js"></script>
+    <script src="js/MusicStorage.js"></script>
+    <script src="js/SoundManager.js"></script>
+    <script src="js/MusicManagerUI.js"></script>
+    <script src="js/ThemeManager.js"></script>
+    <script src="js/AnimationManager.js"></script>
+    <script src="js/DifficultyManager.js"></script>
+    <script src="js/LeaderboardManager.js"></script>
+    <script src="js/StatisticsManager.js"></script>
+    <script src="js/AchievementManager.js"></script>
+    <script src="js/InputManager.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

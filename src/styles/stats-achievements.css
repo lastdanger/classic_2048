@@ -1,0 +1,327 @@
+/**
+ * 统计和成就系统样式
+ */
+
+/* 统计面板样式 */
+.stats-body {
+    padding: 20px;
+}
+
+.stats-section {
+    margin-bottom: 30px;
+}
+
+.stats-section h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+    color: #776e65;
+    font-weight: bold;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.stat-item {
+    background: #faf8ef;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid #bbada0;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #776e65;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #776e65;
+}
+
+.merge-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.merge-stat-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #faf8ef;
+    border-radius: 5px;
+    border: 1px solid #bbada0;
+}
+
+.merge-value {
+    width: 60px;
+    height: 60px;
+    background: #edc22e;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: white;
+    margin-right: 15px;
+}
+
+.merge-value.tile-2 { background: #eee4da; color: #776e65; }
+.merge-value.tile-4 { background: #ede0c8; color: #776e65; }
+.merge-value.tile-8 { background: #f2b179; color: #f9f6f2; }
+.merge-value.tile-16 { background: #f59563; color: #f9f6f2; }
+.merge-value.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.merge-value.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.merge-value.tile-128 { background: #edcf72; color: #f9f6f2; }
+.merge-value.tile-256 { background: #edcc61; color: #f9f6f2; }
+.merge-value.tile-512 { background: #edc850; color: #f9f6f2; }
+.merge-value.tile-1024 { background: #edc53f; color: #f9f6f2; }
+.merge-value.tile-2048 { background: #edc22e; color: #f9f6f2; }
+
+.merge-count {
+    flex: 1;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #776e65;
+}
+
+.merge-bar-container {
+    flex: 2;
+    height: 20px;
+    background: #cdc1b4;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.merge-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #8f7a66, #bbada0);
+    transition: width 0.5s ease;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* 成就面板样式 */
+.achievements-body {
+    padding: 20px;
+}
+
+.achievements-progress {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #faf8ef;
+    border-radius: 8px;
+    border: 2px solid #bbada0;
+}
+
+.progress-info {
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #776e65;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 30px;
+    background: #cdc1b4;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59563, #edc22e);
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.achievement-card {
+    background: #faf8ef;
+    border: 2px solid #bbada0;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.achievement-card.unlocked {
+    border-color: #edc22e;
+    background: linear-gradient(135deg, #faf8ef 0%, #f2ede3 100%);
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-icon-big {
+    font-size: 3em;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.achievement-details {
+    flex: 1;
+}
+
+.achievement-name-big {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #776e65;
+    margin-bottom: 5px;
+}
+
+.achievement-description {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.achievement-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #edc22e;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: bold;
+}
+
+/* 成就解锁通知 */
+.achievement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: 3px solid #edc22e;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: slideIn 0.5s ease;
+    z-index: 10000;
+    max-width: 350px;
+}
+
+.achievement-notification .achievement-icon {
+    font-size: 3em;
+}
+
+.achievement-notification .achievement-info {
+    flex: 1;
+}
+
+.achievement-notification .achievement-title {
+    font-size: 0.9em;
+    color: #edc22e;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.achievement-notification .achievement-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #776e65;
+    margin-bottom: 3px;
+}
+
+.achievement-notification .achievement-desc {
+    font-size: 0.85em;
+    color: #999;
+}
+
+.achievement-notification.fade-out {
+    animation: slideOut 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* 暂停遮罩特殊样式 */
+.pause-overlay {
+    background: rgba(238, 228, 218, 0.8);
+}
+
+.pause-overlay .message-content {
+    background: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+
+    .merge-stat-item {
+        flex-wrap: wrap;
+    }
+
+    .merge-value {
+        margin-bottom: 10px;
+    }
+}

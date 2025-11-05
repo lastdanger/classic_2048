@@ -1,0 +1,309 @@
+/**
+ * 设置面板样式
+ */
+
+/* 设置模态框特殊样式 */
+.settings-modal-content {
+    max-width: 600px;
+    width: 90%;
+}
+
+.settings-body {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* 设置区块 */
+.settings-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.settings-section h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.2em;
+    color: #776e65;
+    font-weight: bold;
+}
+
+/* 设置项 */
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 10px 0;
+}
+
+.settings-item label {
+    flex: 0 0 150px;
+    font-weight: 600;
+    color: #776e65;
+    font-size: 0.95em;
+}
+
+/* 复选框样式 */
+.settings-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #8f7a66;
+}
+
+/* 滑块样式 */
+.settings-item input[type="range"] {
+    flex: 1;
+    margin: 0 15px;
+    cursor: pointer;
+    height: 6px;
+    border-radius: 3px;
+    background: #d3d3d3;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.settings-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8f7a66;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.settings-item input[type="range"]::-webkit-slider-thumb:hover {
+    background: #9f8a76;
+}
+
+.settings-item input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #8f7a66;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s ease;
+}
+
+.settings-item input[type="range"]::-moz-range-thumb:hover {
+    background: #9f8a76;
+}
+
+.settings-item span {
+    flex: 0 0 50px;
+    text-align: right;
+    font-weight: bold;
+    color: #8f7a66;
+}
+
+/* 下拉选择框样式 */
+.settings-item select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #bbada0;
+    border-radius: 5px;
+    background: white;
+    color: #776e65;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.settings-item select:hover {
+    border-color: #8f7a66;
+}
+
+.settings-item select:focus {
+    border-color: #8f7a66;
+}
+
+.settings-item select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f0f0f0;
+}
+
+/* 设置提示信息 */
+.settings-note {
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+.settings-note small {
+    color: #999;
+    font-style: italic;
+    font-size: 0.85em;
+}
+
+/* 主题变量 */
+:root {
+    --theme-background: linear-gradient(135deg, #faf8ef 0%, #f2ede3 100%);
+    --theme-grid-bg: #bbada0;
+    --theme-cell-bg: #cdc1b4;
+    --theme-text-color: #776e65;
+    --theme-score-box-bg: #bbada0;
+    --theme-score-text-color: #eee4da;
+}
+
+/* 应用主题变量到相关元素 */
+body {
+    background: var(--theme-background);
+    transition: background 0.5s ease;
+}
+
+.grid-container {
+    background-color: var(--theme-grid-bg);
+    transition: background-color 0.5s ease;
+}
+
+.grid-cell {
+    background-color: var(--theme-cell-bg);
+    transition: background-color 0.5s ease;
+}
+
+.score-container {
+    background-color: var(--theme-score-box-bg);
+    transition: background-color 0.5s ease;
+}
+
+.score-value {
+    color: var(--theme-score-text-color);
+    transition: color 0.5s ease;
+}
+
+.game-title {
+    color: var(--theme-text-color);
+    transition: color 0.5s ease;
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+    .tile {
+        border: 3px solid #000 !important;
+        font-weight: bold !important;
+    }
+
+    .grid-cell {
+        border: 2px solid #000 !important;
+    }
+
+    .btn {
+        border: 2px solid #000 !important;
+        font-weight: bold !important;
+    }
+
+    .modal-content {
+        border: 3px solid #000 !important;
+    }
+
+    .settings-item input[type="range"]::-webkit-slider-thumb {
+        border: 2px solid #000 !important;
+    }
+
+    .settings-item input[type="range"]::-moz-range-thumb {
+        border: 2px solid #000 !important;
+    }
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .tile {
+        transition: none !important;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .settings-modal-content {
+        width: 95%;
+        max-width: none;
+    }
+
+    .settings-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .settings-item label {
+        flex: none;
+        width: 100%;
+    }
+
+    .settings-item input[type="range"] {
+        width: 100%;
+        margin: 0;
+    }
+
+    .settings-item select {
+        width: 100%;
+    }
+
+    .settings-item span {
+        flex: none;
+        width: 100%;
+        text-align: left;
+    }
+}
+
+/* 小按钮样式 */
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.85em;
+    min-width: 60px;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* 音乐列表样式 */
+.music-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.music-name {
+    flex: 1;
+    font-weight: 500;
+    color: #333;
+}
+
+.music-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.music-upload-section h3,
+.music-list-section h3 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #776e65;
+}

@@ -1,0 +1,117 @@
+/* 方块颜色样式 - 不同数值的方块有不同的颜色 */
+
+/* 2 - 浅米色 */
+.tile-2 {
+    background: #eee4da;
+    color: #776e65;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0),
+                inset 0 0 0 1px rgba(255, 255, 255, 0);
+}
+
+/* 4 - 米黄色 */
+.tile-4 {
+    background: #ede0c8;
+    color: #776e65;
+}
+
+/* 8 - 橙色 */
+.tile-8 {
+    background: #f2b179;
+    color: #f9f6f2;
+}
+
+/* 16 - 深橙色 */
+.tile-16 {
+    background: #f59563;
+    color: #f9f6f2;
+}
+
+/* 32 - 浅红色 */
+.tile-32 {
+    background: #f67c5f;
+    color: #f9f6f2;
+}
+
+/* 64 - 红色 */
+.tile-64 {
+    background: #f65e3b;
+    color: #f9f6f2;
+}
+
+/* 128 - 浅金色 */
+.tile-128 {
+    background: #edcf72;
+    color: #f9f6f2;
+    font-size: 45px;
+}
+
+/* 256 - 金色 */
+.tile-256 {
+    background: #edcc61;
+    color: #f9f6f2;
+    font-size: 45px;
+}
+
+/* 512 - 深金色 */
+.tile-512 {
+    background: #edc850;
+    color: #f9f6f2;
+    font-size: 45px;
+}
+
+/* 1024 - 更深金色 */
+.tile-1024 {
+    background: #edc53f;
+    color: #f9f6f2;
+    font-size: 35px;
+}
+
+/* 2048 - 胜利金色 */
+.tile-2048 {
+    background: #edc22e;
+    color: #f9f6f2;
+    font-size: 35px;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.4);
+}
+
+/* 超级方块 - 4096 及以上 */
+.tile-super {
+    background: #3c3a32;
+    color: #f9f6f2;
+    font-size: 30px;
+}
+
+/* 移动端字体大小调整 */
+@media screen and (max-width: 600px) {
+    .tile-128,
+    .tile-256,
+    .tile-512 {
+        font-size: 30px;
+    }
+
+    .tile-1024,
+    .tile-2048 {
+        font-size: 25px;
+    }
+
+    .tile-super {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .tile-128,
+    .tile-256,
+    .tile-512 {
+        font-size: 22px;
+    }
+
+    .tile-1024,
+    .tile-2048 {
+        font-size: 18px;
+    }
+
+    .tile-super {
+        font-size: 16px;
+    }
+}
